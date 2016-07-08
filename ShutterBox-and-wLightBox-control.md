@@ -1,5 +1,5 @@
 **Blebox's wLightbox and ShutterBox control, using OpenHab 2.0 on RaspberryPi 3**
-    import org.joda.time.*
+'import org.joda.time.*
 import org.openhab.core.library.types.*
 import java.text.SimpleDateFormat
 import java.util.ArrayList
@@ -13,4 +13,4 @@ var string  greenValue = "00"
 var string  blueValue = "00"
 var string  whiteValue = "00"
 var int     fade = 255
-var Timer timer = null
+var Timer timer = null'
