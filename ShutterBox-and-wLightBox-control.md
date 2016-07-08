@@ -4,8 +4,6 @@ Here you need to write IP addresses of your devices (change IP variables)
 ```xtext
 import org.joda.time.*
 import org.openhab.core.library.types.*
-import java.text.SimpleDateFormat
-import java.util.ArrayList
 
 var string IP_SHUTTER = "192.168.9.65"
 var string IP_LIGHT = "192.168.9.73"
@@ -80,3 +78,43 @@ rule "Set RGBLight value"
 			}
     end
 ```
+This rule is changing brightness of white diode (set by a dimmer)
+```xtext
+rule "Set WhiteLight value"
+    when
+            Item DimmedLight received command
+    then
+			var Number percent = 0
+    		if(DimmedLight.state instanceof DecimalType) percent = DimmedLight.state as DecimalType 
+			
+			if(percent*2.55 > 15){
+				whiteValue = Integer::toHexString((percent*2.55).intValue)
+			}
+			else{
+				whiteValue = "0" + Integer::toHexString((percent*2.55).intValue)
+			}
+			
+			logInfo("RGB", "R:" + redValue + " G:" + greenValue + " B:" + blueValue + " W:" + whiteValue)
+			
+			sendHttpGetRequest("http://"+IP_LIGHT+"/s/"+redValue+greenValue+blueValue+whiteValue)
+end
+````
+##File .items
+In .items you have to use your ShutterBox IP in place of {IP_SHUTTER} to control current position of roller shutter (HTTP binding and JSON transformation needed)
+```xtext
+Color  RGBLight                 "RGB Diodes"       		<slider>		
+Rollershutter DemoShutter       "RollerShutter [%d]"	<rollershutter>	{http="<[http://{IP_SHUTTER}/api/shutter/state:1000:JSONPATH($.currentPos)]"}
+Number Speed            		"Fade Speed [%d]"    	<slider>
+```
+##File .sitemaps
+Definition of interface icons and frame
+```xtext
+Frame label="BleBox" {
+				Slider item=DimmedLight switchSupport
+				Colorpicker item=RGBLight icon="slider"
+				Switch item=DemoShutter
+				Text   item=Speed
+			}
+```
+
+##How to use it and how it looks like
