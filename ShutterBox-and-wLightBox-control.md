@@ -118,3 +118,8 @@ Frame label="BleBox" {
 ```
 
 ##How to use it and how it looks like
+![userinterface](https://s31.postimg.org/vpbklfzbt/Capture.png)
+* "Fade speed" is a indicator which shows level of fade from maximum (255 = instant) to minimum (0 = about 1 hour)
+* "RGB Diode" allows us to change color of diodes using color-picker ( palette button) and fade speed (UP/DOWN arrows)
+* "RollerShutter" can close or open our roller shutter (UP/DOWN arrows), operation can be stopped in any moment (X button)
+* "White Diode" allows us to change brightness of white diodes (slider button)
